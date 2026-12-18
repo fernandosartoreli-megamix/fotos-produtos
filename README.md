@@ -1,2 +1,0 @@
-# fotos-produtos
-Megamix
