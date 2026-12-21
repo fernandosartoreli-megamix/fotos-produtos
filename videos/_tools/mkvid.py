@@ -60,13 +60,13 @@ def build(kind):
     voice=cfg['voice']; vd=dur(voice)
     cta = cfg.get('cta_'+kind); cd = dur(cta) if cta else 0
     cta_start = vd+0.25
-    end = (cta_start+cd+0.9) if cta else vd+1.6
+    end = (cta_start+cd+0.9) if cta else vd+cfg.get('tail',1.6)
     clip=cfg['clip']; cl=min(10.0,dur(clip))
     # photo scenes after clip: list of (img, until)
     p_until = vd if cta else vd
     mid=(cl+p_until)/2
     scenes=[(cfg['photos'][0],cl,mid),(cfg['photos'][1],mid,p_until),(cfg['cover'],p_until,end)]
-    if vert and cfg.get('modelo')=='7255':  # feed: cena do Gemini + cartao final, sem fotos no meio
+    if (vert and cfg.get('modelo')=='7255') or p_until-cl<2:  # feed: cena do Gemini + cartao final, sem fotos no meio
         scenes=[(cfg['cover'],cl,end)]
     parts=[]
     # clip part
@@ -101,7 +101,7 @@ def build(kind):
     ins=['-i',raw,'-i',voice,'-i',clip,'-i',mus]
     fa=f"[1:a]adelay=0|0,apad[v];[2:a]atrim=0:{cl},volume={cfg.get('amb',0.35)},apad[amb];[3:a]volume={cfg.get('mus',0.12)}[m]"
     mix="[v][amb][m]"; nin=3
-    if cta:
+    if cta and cfg.get('cta_audio',True):
         ins+=['-i',cta]; ms=int(cta_start*1000)
         fa+=f";[4:a]adelay={ms}|{ms},apad[c]"; mix+="[c]"; nin=4
     fa+=f";{mix}amix=inputs={nin}:duration=longest:normalize=0,atrim=0:{end:.3f},afade=t=out:st={end-0.6:.3f}:d=0.6[a]"
