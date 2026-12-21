@@ -41,7 +41,7 @@ WrapStyle: 0
 
 [V4+ Styles]
 Format: Name, Fontname, Fontsize, PrimaryColour, SecondaryColour, OutlineColour, BackColour, Bold, Italic, Underline, StrikeOut, ScaleX, ScaleY, Spacing, Angle, BorderStyle, Outline, Shadow, Alignment, MarginL, MarginR, MarginV, Encoding
-Style: Cap,Inter ExtraBold,{capsize},&H00FFFFFF,&H00FFFFFF,{'&H60000000' if box else '&H00000000'},&H80000000,1,0,0,0,100,100,0,0,{3 if box else 1},{14 if box else 7},{0 if box else 2},2,50,50,{capmv},1
+Style: Cap,Inter ExtraBold,{capsize},&H00FFFFFF,&H00FFFFFF,{'&H38000000' if box else '&H00000000'},&H80000000,1,0,0,0,100,100,0,0,{3 if box else 1},{14 if box else 7},{0 if box else 2},2,50,50,{capmv},1
 Style: Red,Inter ExtraBold,68,&H00FFFFFF,&H00FFFFFF,&H002A2AD8,&H002A2AD8,1,0,0,0,100,100,0,0,3,22,0,8,60,60,150,1
 Style: Blue,Inter ExtraBold,68,&H00FFFFFF,&H00FFFFFF,&H00A0581E,&H00A0581E,1,0,0,0,100,100,0,0,3,22,0,8,60,60,150,1
 Style: Orange,Inter ExtraBold,68,&H00FFFFFF,&H00FFFFFF,&H00105AEE,&H00105AEE,1,0,0,0,100,100,0,0,3,22,0,8,60,60,150,1
