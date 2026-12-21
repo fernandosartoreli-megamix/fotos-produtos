@@ -66,6 +66,8 @@ def build(kind):
     p_until = vd if cta else vd
     mid=(cl+p_until)/2
     scenes=[(cfg['photos'][0],cl,mid),(cfg['photos'][1],mid,p_until),(cfg['cover'],p_until,end)]
+    if vert and cfg.get('modelo')=='7255':  # feed: cena do Gemini + cartao final, sem fotos no meio
+        scenes=[(cfg['cover'],cl,end)]
     parts=[]
     # clip part
     cp=f"{W}/{kind}_p0.mp4"
