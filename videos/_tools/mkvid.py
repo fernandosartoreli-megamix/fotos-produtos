@@ -61,7 +61,7 @@ def build(kind):
     cta = cfg.get('cta_'+kind); cd = dur(cta) if cta else 0
     cta_start = vd+0.25
     end = (cta_start+cd+0.9) if cta else vd+cfg.get('tail',1.6)
-    clip=cfg['clip']; cl=min(10.0,dur(clip))
+    clip=cfg['clip']; cl=min(cfg.get('clip_max',10.0),dur(clip))
     # photo scenes after clip: list of (img, until)
     p_until = vd if cta else vd
     mid=(cl+p_until)/2
